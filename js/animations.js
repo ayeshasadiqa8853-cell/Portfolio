@@ -1,0 +1,10 @@
+(function(){const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.split').forEach(el=>{el.setAttribute('aria-label',el.textContent);el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ')});
+if(still||!window.gsap)return;gsap.registerPlugin(ScrollTrigger);
+const mob=innerWidth<700;
+gsap.from('.hero .split .w>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.08});
+gsap.from('.hero-l > *:not(h1),.hero-r',{opacity:0,y:20,duration:.9,delay:.5,stagger:.1,ease:'power2.out'});
+document.querySelectorAll('.sec .split').forEach(h=>gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:.9,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%'}}));
+ScrollTrigger.batch('.rv,.pc,.cat',{start:'top 90%',once:true,onEnter:b=>gsap.fromTo(b,{opacity:0,y:30,clipPath:'inset(0 0 20% 0)'},{opacity:1,y:0,clipPath:'inset(0 0 0% 0)',duration:.8,stagger:.1,ease:'power2.out'})});
+if(!mob)gsap.to('.hero-r',{yPercent:-6,ease:'none',scrollTrigger:{trigger:'.hero',scrub:true,start:'top top',end:'bottom top'}});
+})();
